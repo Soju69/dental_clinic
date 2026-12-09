@@ -5,6 +5,7 @@ import Plasma from './components/Plasma';
 import OptionWheel from './components/OptionWheel';
 import { About, doctors, Specialists } from './components/ClinicSections';
 import BookingForm from './components/BookingForm';
+import GlassSelect from './components/GlassSelect';
 import { clinicPhone, services } from './services';
 import './style.css';
 
@@ -148,12 +149,8 @@ function App() {
                     <p>{service.description}</p>
                     <p className="consultation-note">Консультация на первом приёме бесплатна.</p>
                     {option && (
-                      <label className="service-option">
-                        {service.optionLabel}
-                        <select value={option.title} onChange={event => setOptionName(event.target.value)}>
-                          {service.options.map(item => <option key={item.title}>{item.title}</option>)}
-                        </select>
-                      </label>
+                      <GlassSelect key={service.title} className="service-option" label={service.optionLabel} value={option.title}
+                        options={service.options.map(item => item.title)} onChange={setOptionName} />
                     )}
                     {quote.price && (
                       <div className="price">
