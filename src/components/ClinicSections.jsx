@@ -1,4 +1,9 @@
 import { useRef, useState } from 'react';
+import annaPortrait from '../assets/doctors/anna.webp';
+import dmitryPortrait from '../assets/doctors/dmitry.webp';
+import mariaPortrait from '../assets/doctors/maria.webp';
+import alexeyPortrait from '../assets/doctors/alexey.webp';
+import elenaPortrait from '../assets/doctors/elena.webp';
 
 const brands = [
   ['planmeca', 'Planmeca'], ['3shape', '3Shape'],
@@ -9,11 +14,11 @@ const brands = [
 ];
 
 export const doctors = [
-  { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', experience: '12 лет', description: 'Лечит кариес и восстанавливает форму зубов с помощью эстетических реставраций.', photo: 'anna', service: 'Лечение зубов' },
-  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', experience: '16 лет', description: 'Специализируется на имплантации и подготовке костной ткани к установке имплантов.', photo: 'dmitry', service: 'Установка импланта' },
-  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', experience: '7 лет', description: 'Проводит профессиональную гигиену, удаляет налёт и помогает подобрать домашний уход.', photo: 'maria', service: 'Удаление зубных отложений' },
-  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', experience: '11 лет', description: 'Исправляет прикус с помощью брекетов и элайнеров и сопровождает пациентов в ходе лечения.', photo: 'alexey', service: 'Керамические брекеты' },
-  { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', experience: '9 лет', description: 'Лечит корневые каналы, проводит первичную диагностику и составляет план лечения.', photo: 'elena', service: 'Консультация' },
+  { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', experience: '12 лет', description: 'Лечит кариес и восстанавливает форму зубов с помощью эстетических реставраций.', photo: annaPortrait, service: 'Лечение зубов' },
+  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', experience: '16 лет', description: 'Специализируется на имплантации и подготовке костной ткани к установке имплантов.', photo: dmitryPortrait, service: 'Установка импланта' },
+  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', experience: '7 лет', description: 'Проводит профессиональную гигиену, удаляет налёт и помогает подобрать домашний уход.', photo: mariaPortrait, service: 'Удаление зубных отложений' },
+  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', experience: '11 лет', description: 'Исправляет прикус с помощью брекетов и элайнеров и сопровождает пациентов в ходе лечения.', photo: alexeyPortrait, service: 'Керамические брекеты' },
+  { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', experience: '9 лет', description: 'Лечит корневые каналы, проводит первичную диагностику и составляет план лечения.', photo: elenaPortrait, service: 'Консультация' },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -77,7 +82,7 @@ export function Specialists({ onBooking }) {
       <ul id="specialist-list" className="specialist-rail" ref={rail} onScroll={updateEdges} tabIndex={0} aria-label="Профили специалистов">
         {doctors.map(doctor => (
           <li className="specialist-card" key={doctor.name}>
-            <img className="specialist-art" src={`${base}images/doctors/${doctor.photo}.webp`} alt="" loading="lazy" width="420" height="630" />
+            <img className="specialist-art" src={doctor.photo} alt="" loading="lazy" width="420" height="630" />
             <div className="specialist-copy">
               <h3>{doctor.name}</h3>
               <p className="doctor-specialty">{doctor.specialty}</p>
