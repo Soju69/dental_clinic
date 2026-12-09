@@ -8,42 +8,42 @@ const brands = [
   ['gc', 'GC'], ['straumann', 'Straumann'],
 ];
 
-const specialties = [
-  ['Стоматолог-терапевт', 'Лечение кариеса и восстановление зубов'],
-  ['Стоматолог-гигиенист', 'Профессиональная чистка и профилактика'],
-  ['Стоматолог-хирург', 'Хирургическое лечение и имплантация'],
-  ['Стоматолог-ортодонт', 'Диагностика и коррекция прикуса'],
+export const doctors = [
+  { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', description: 'Лечение кариеса и восстановление зубов', photo: 'anna', service: 'Лечение зубов' },
+  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', description: 'Хирургическое лечение и имплантация', photo: 'dmitry', service: 'Имплантация' },
+  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', description: 'Профессиональная чистка и профилактика', photo: 'maria', service: 'Профгигиена' },
+  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', description: 'Диагностика и коррекция прикуса', photo: 'alexey', service: 'Ортодонтия' },
+  { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', description: 'Первичный осмотр и планирование лечения', photo: 'elena', service: 'Консультация' },
 ];
 
 const base = import.meta.env.BASE_URL;
 
-export function Equipment() {
-  const [paused, setPaused] = useState(false);
-
+export function About() {
   return (
-    <section id="equipment" className="equipment" aria-labelledby="equipment-title">
-      <div className="frame equipment-content">
-        <h2 id="equipment-title">Новейшее оборудование</h2>
-        <button type="button" className="marquee-toggle" onClick={() => setPaused(value => !value)}>
-          {paused ? 'Запустить ленту' : 'Пауза'}
-        </button>
+    <section id="about" className="about" aria-labelledby="about-title">
+      <div className="frame about-intro">
+        <h2 id="about-title">О клинике</h2>
+        <p>В «А пломб» первый приём начинается с бесплатной консультации. Врач осмотрит зубы и дёсны, ответит на ваши вопросы и обсудит возможные варианты лечения.</p>
       </div>
-      <div className="brand-marquee">
-        <div className={`brand-track ${paused ? 'is-paused' : ''}`}>
-          {[false, true].map(duplicate => (
-            <ul className="brand-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
-              {brands.map(([file, label]) => (
-                <li key={file}><img src={`${base}images/brands/${file}.webp`} alt={duplicate ? '' : label} width="220" height="82" /></li>
-              ))}
-            </ul>
-          ))}
+      <div id="equipment" className="equipment" aria-labelledby="equipment-title">
+        <div className="frame equipment-content"><h3 id="equipment-title">Новейшее оборудование</h3></div>
+        <div className="brand-marquee" tabIndex={0} role="region" aria-label="Бренды стоматологического оборудования">
+          <div className="brand-track">
+            {[false, true].map(duplicate => (
+              <ul className="brand-group" key={String(duplicate)} aria-hidden={duplicate || undefined}>
+                {brands.map(([file, label]) => (
+                  <li key={file}><img src={`${base}images/brands/${file}.webp`} alt={duplicate ? '' : label} width="220" height="82" /></li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function Specialists() {
+export function Specialists({ onBooking }) {
   const rail = useRef(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -63,7 +63,7 @@ export function Specialists() {
       <div className="section-heading specialists-heading">
         <div>
           <h2 id="specialists-title">Специалисты</h2>
-          <p>Профили врачей скоро появятся здесь.</p>
+          <p>Демонстрационные профили врачей.</p>
         </div>
         <div className="rail-controls">
           <button type="button" aria-label="Предыдущий специалист" aria-controls="specialist-list" disabled={edges.start} onClick={() => move(-1)}>
@@ -74,13 +74,15 @@ export function Specialists() {
           </button>
         </div>
       </div>
-      <ul id="specialist-list" className="specialist-rail" ref={rail} onScroll={updateEdges} tabIndex={0} aria-label="Направления работы специалистов">
-        {specialties.map(([title, description]) => (
-          <li className="specialist-card" key={title}>
-            <div className="specialist-art" aria-hidden="true"><div className="specialist-avatar" /></div>
+      <ul id="specialist-list" className="specialist-rail" ref={rail} onScroll={updateEdges} tabIndex={0} aria-label="Профили специалистов">
+        {doctors.map(doctor => (
+          <li className="specialist-card" key={doctor.name}>
+            <img className="specialist-art" src={`${base}images/doctors/${doctor.photo}.webp`} alt="" loading="lazy" width="300" height="480" />
             <div className="specialist-copy">
-              <h3>{title}</h3>
-              <p>{description}</p>
+              <h3>{doctor.name}</h3>
+              <p className="doctor-specialty">{doctor.specialty}</p>
+              <p>{doctor.description}</p>
+              <button type="button" className="secondary" onClick={event => onBooking(event, { service: doctor.service, doctor: doctor.name })}>Записаться <span className="arrow" aria-hidden="true" /></button>
             </div>
           </li>
         ))}
