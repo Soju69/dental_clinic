@@ -9,11 +9,11 @@ const brands = [
 ];
 
 export const doctors = [
-  { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', description: 'Лечение кариеса и восстановление зубов', photo: 'anna', service: 'Лечение зубов' },
-  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', description: 'Хирургическое лечение и имплантация', photo: 'dmitry', service: 'Установка импланта' },
-  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', description: 'Профессиональная чистка и профилактика', photo: 'maria', service: 'Удаление зубных отложений' },
-  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', description: 'Диагностика и коррекция прикуса', photo: 'alexey', service: 'Керамические брекеты' },
-  { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', description: 'Первичный осмотр и планирование лечения', photo: 'elena', service: 'Консультация' },
+  { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', experience: '12 лет', description: 'Лечит кариес и восстанавливает форму зубов с помощью эстетических реставраций.', photo: 'anna', service: 'Лечение зубов' },
+  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', experience: '16 лет', description: 'Специализируется на имплантации и подготовке костной ткани к установке имплантов.', photo: 'dmitry', service: 'Установка импланта' },
+  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', experience: '7 лет', description: 'Проводит профессиональную гигиену, удаляет налёт и помогает подобрать домашний уход.', photo: 'maria', service: 'Удаление зубных отложений' },
+  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', experience: '11 лет', description: 'Исправляет прикус с помощью брекетов и элайнеров и сопровождает пациентов в ходе лечения.', photo: 'alexey', service: 'Керамические брекеты' },
+  { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', experience: '9 лет', description: 'Лечит корневые каналы, проводит первичную диагностику и составляет план лечения.', photo: 'elena', service: 'Консультация' },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -77,10 +77,11 @@ export function Specialists({ onBooking }) {
       <ul id="specialist-list" className="specialist-rail" ref={rail} onScroll={updateEdges} tabIndex={0} aria-label="Профили специалистов">
         {doctors.map(doctor => (
           <li className="specialist-card" key={doctor.name}>
-            <img className="specialist-art" src={`${base}images/doctors/${doctor.photo}.webp`} alt="" loading="lazy" width="300" height="480" />
+            <img className="specialist-art" src={`${base}images/doctors/${doctor.photo}.webp`} alt="" loading="lazy" width="420" height="630" />
             <div className="specialist-copy">
               <h3>{doctor.name}</h3>
               <p className="doctor-specialty">{doctor.specialty}</p>
+              <p className="doctor-experience">Стаж {doctor.experience}</p>
               <p>{doctor.description}</p>
               <button type="button" className="secondary" onClick={event => onBooking(event, { service: doctor.service, doctor: doctor.name })}>Записаться <span className="arrow" aria-hidden="true" /></button>
             </div>

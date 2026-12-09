@@ -3,7 +3,7 @@ import { clinicPhone } from '../services';
 
 const endpoint = import.meta.env.VITE_BOOKING_ENDPOINT?.trim();
 
-export default function BookingForm({ selection, services, doctors, onClose }) {
+export default function BookingForm({ selection = {}, services, doctors, onClose, headingId = 'booking-title' }) {
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
   const [serviceName, setServiceName] = useState(selection.service ?? 'Консультация');
@@ -47,12 +47,12 @@ export default function BookingForm({ selection, services, doctors, onClose }) {
 
   return (
     <div className="booking-body">
-      <button type="button" className="dialog-close" aria-label="Закрыть" onClick={onClose}>×</button>
-      <h2 id="booking-title">Запись на приём</h2>
+      {onClose && <button type="button" className="dialog-close" aria-label="Закрыть" onClick={onClose}>×</button>}
+      <h2 id={headingId} tabIndex={-1}>Запись на приём</h2>
       {status === 'sent' ? (
         <div className="booking-success" role="status">
           <p>Заявка отправлена. Администратор свяжется с вами, чтобы подтвердить время приёма.</p>
-          <button type="button" className="primary" onClick={onClose}>Готово</button>
+          {onClose && <button type="button" className="primary" onClick={onClose}>Готово</button>}
         </div>
       ) : (
         <>

@@ -170,6 +170,9 @@ function App() {
         </section>
         <About />
         <Specialists onBooking={openBooking} />
+        <section id="booking" className="inline-booking frame" aria-labelledby="inline-booking-title">
+          <BookingForm headingId="inline-booking-title" services={services} doctors={doctors} />
+        </section>
       </main>
 
       <footer className="footer frame">
@@ -189,7 +192,7 @@ function App() {
           <button type="button" className="primary" onClick={event => openBooking(event)}>Записаться на приём <Arrow /></button>
         </div>
         <div className="footer-visual">
-          <img src={`${base}images/implant.webp`} alt="Зубной имплант в челюсти в разрезе" width="900" height="600" loading="lazy" />
+          <img src={`${base}images/implant.webp`} alt="Зубной имплант в челюсти в разрезе" width="1060" height="669" loading="lazy" />
         </div>
       </footer>
 
