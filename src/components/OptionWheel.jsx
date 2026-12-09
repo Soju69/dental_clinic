@@ -179,12 +179,10 @@ const OptionWheel = ({
     const el = rootRef.current;
     if (!el) return;
     const onWheel = e => {
+      if (e.ctrlKey) return;
+      e.preventDefault();
       const cfg = cfgRef.current;
       const delta = e.deltaMode === 1 ? e.deltaY * 24 : e.deltaY;
-      const atStart = targetRef.current <= 0 && delta < 0;
-      const atEnd = targetRef.current >= cfg.count - 1 && delta > 0;
-      if (!cfg.loop && (atStart || atEnd)) return;
-      e.preventDefault();
       // Cap each event at one step so notchy mouse wheels move exactly one
       // option per click, while touchpads still scroll continuously.
       const step = Math.max(-1, Math.min(1, delta / cfg.rowH));
@@ -200,7 +198,7 @@ const OptionWheel = ({
   }, [applyTarget]);
 
   const handlePointerDown = useCallback(e => {
-    if (!cfgRef.current.draggable) return;
+    if (!cfgRef.current.draggable || !e.isPrimary || e.button !== 0) return;
     dragRef.current = { y: e.clientY, start: targetRef.current, id: e.pointerId };
     dragMovedRef.current = false;
     setIsDragging(true);
@@ -209,7 +207,7 @@ const OptionWheel = ({
   const handlePointerMove = useCallback(
     e => {
       const drag = dragRef.current;
-      if (!drag) return;
+      if (!drag || drag.id !== e.pointerId) return;
       const dy = e.clientY - drag.y;
       if (!dragMovedRef.current && Math.abs(dy) > 4) {
         dragMovedRef.current = true;
@@ -222,8 +220,8 @@ const OptionWheel = ({
     [applyTarget]
   );
 
-  const handlePointerEnd = useCallback(() => {
-    if (!dragRef.current) return;
+  const handlePointerEnd = useCallback(e => {
+    if (dragRef.current?.id !== e.pointerId) return;
     dragRef.current = null;
     setIsDragging(false);
     if (dragMovedRef.current) applyTarget(targetRef.current, true);
@@ -286,6 +284,9 @@ const OptionWheel = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
+      onLostPointerCapture={event => {
+        if (event.target === event.currentTarget) handlePointerEnd(event);
+      }}
       onKeyDown={handleKeyDown}
     >
       {items.map((label, index) => (

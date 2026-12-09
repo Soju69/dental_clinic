@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/manrope';
 import Plasma from './components/Plasma';
 import OptionWheel from './components/OptionWheel';
+import { Equipment, Specialists } from './components/ClinicSections';
 import './style.css';
 
 const services = [
@@ -15,9 +16,15 @@ const services = [
 
 const labels = services.map(service => service.title);
 const base = import.meta.env.BASE_URL;
+const destinations = [
+  ['home', 'Главная'],
+  ['services', 'Услуги'],
+  ['equipment', 'Оборудование'],
+  ['specialists', 'Специалисты'],
+];
 
-function Arrow({ down = false }) {
-  return <span aria-hidden="true" className={down ? 'arrow arrow-down' : 'arrow'} />;
+function Arrow() {
+  return <span aria-hidden="true" className="arrow" />;
 }
 
 function Mark() {
@@ -26,7 +33,6 @@ function Mark() {
 
 function App() {
   const hero = useRef(null);
-  const serviceSection = useRef(null);
   const dialog = useRef(null);
   const lastTrigger = useRef(null);
   const [selected, setSelected] = useState(1);
@@ -37,13 +43,16 @@ function App() {
 
   useEffect(() => {
     let frame = 0;
+    const sections = destinations.map(([id]) => document.getElementById(id));
     function update() {
       frame = 0;
       const offset = window.scrollY;
       const distance = Math.min(1, offset / (hero.current.offsetHeight * 0.62));
       hero.current.style.setProperty('--scroll', distance);
       setScrolled(offset > 36);
-      setSection(serviceSection.current.getBoundingClientRect().top <= window.innerHeight * 0.48 ? 'services' : 'home');
+      const threshold = window.innerHeight * 0.48;
+      const current = sections.findLast(item => item.getBoundingClientRect().top <= threshold);
+      setSection(current?.id ?? 'home');
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update);
@@ -68,13 +77,13 @@ function App() {
     <>
       <header className="header frame">
         <a className="brand" href="#home" aria-label="ТриЭс, главная"><Mark />ТриЭс</a>
-        <a className="header-link" href="#services">Услуги <Arrow down /></a>
       </header>
 
       <nav className={`island ${scrolled ? 'is-visible' : ''}`} aria-label="Навигация по сайту" inert={!scrolled}>
-        <a href="#home" aria-current={section === 'home' ? 'location' : undefined}>Главная</a>
-        <a href="#services" aria-current={section === 'services' ? 'location' : undefined}>Услуги</a>
-        <button type="button" onClick={event => openBooking(event)}>Записаться <Arrow /></button>
+        {destinations.map(([id, label]) => (
+          <a key={id} href={`#${id}`} aria-current={section === id ? 'location' : undefined}>{label}</a>
+        ))}
+        <button type="button" onClick={event => openBooking(event)}>Записаться</button>
       </nav>
 
       <main>
@@ -86,16 +95,15 @@ function App() {
           </div>
           <div className="instrument instrument-left" aria-hidden="true"><img src={`${base}images/mirror.webp`} alt="" fetchPriority="high" /></div>
           <div className="instrument instrument-right" aria-hidden="true"><img src={`${base}images/probe.webp`} alt="" fetchPriority="high" /></div>
+          <p className="category"><span />Стоматологическая клиника</p>
           <div className="hero-content">
-            <p className="category"><span />Стоматологическая клиника</p>
             <h1 id="hero-title">ТриЭс</h1>
             <p className="hero-subtitle">С заботой о вашей улыбке</p>
             <button type="button" className="primary" onClick={event => openBooking(event)}>Записаться на приём <Arrow /></button>
           </div>
-          <a className="scroll-link" href="#services" aria-label="Перейти к услугам"><Arrow down /></a>
         </section>
 
-        <section id="services" className="services" ref={serviceSection} aria-labelledby="services-title">
+        <section id="services" className="services" aria-labelledby="services-title">
           <div className="frame service-frame">
             <div className="section-heading">
               <h2 id="services-title">Услуги</h2>
@@ -124,6 +132,8 @@ function App() {
             <p className="service-note">Услуги и цены указаны для демонстрации сайта.</p>
           </div>
         </section>
+        <Equipment />
+        <Specialists />
       </main>
 
       <footer className="footer frame">
