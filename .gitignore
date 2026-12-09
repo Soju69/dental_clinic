@@ -1,3 +1,7 @@
 node_modules/
 dist/
 .agents/skills/
+
+.env.local
+.env.*.local
+*.sqlite*

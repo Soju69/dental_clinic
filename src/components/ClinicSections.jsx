@@ -10,9 +10,9 @@ const brands = [
 
 export const doctors = [
   { name: 'Анна Волкова', specialty: 'Стоматолог-терапевт', description: 'Лечение кариеса и восстановление зубов', photo: 'anna', service: 'Лечение зубов' },
-  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', description: 'Хирургическое лечение и имплантация', photo: 'dmitry', service: 'Имплантация' },
-  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', description: 'Профессиональная чистка и профилактика', photo: 'maria', service: 'Профгигиена' },
-  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', description: 'Диагностика и коррекция прикуса', photo: 'alexey', service: 'Ортодонтия' },
+  { name: 'Дмитрий Орлов', specialty: 'Стоматолог-хирург', description: 'Хирургическое лечение и имплантация', photo: 'dmitry', service: 'Установка импланта' },
+  { name: 'Мария Белова', specialty: 'Стоматолог-гигиенист', description: 'Профессиональная чистка и профилактика', photo: 'maria', service: 'Удаление зубных отложений' },
+  { name: 'Алексей Соколов', specialty: 'Стоматолог-ортодонт', description: 'Диагностика и коррекция прикуса', photo: 'alexey', service: 'Керамические брекеты' },
   { name: 'Елена Миронова', specialty: 'Стоматолог-терапевт', description: 'Первичный осмотр и планирование лечения', photo: 'elena', service: 'Консультация' },
 ];
 

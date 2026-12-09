@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import { clinicPhone } from '../services';
 
 const endpoint = import.meta.env.VITE_BOOKING_ENDPOINT?.trim();
 
 export default function BookingForm({ selection, services, doctors, onClose }) {
   const [status, setStatus] = useState('idle');
   const [message, setMessage] = useState('');
+  const [serviceName, setServiceName] = useState(selection.service ?? 'Консультация');
+  const [optionName, setOptionName] = useState(selection.option ?? '');
+  const service = services.find(item => item.title === serviceName);
 
   async function submit(event) {
     event.preventDefault();
@@ -53,16 +57,27 @@ export default function BookingForm({ selection, services, doctors, onClose }) {
       ) : (
         <>
           <p className="booking-intro">Консультация на первом приёме бесплатна.</p>
-          {!endpoint && <p className="booking-demo">Демонстрационная форма. Введённые данные не отправляются.</p>}
+          {!endpoint && <p className="booking-demo">Онлайн-запись ещё не подключена. Записаться можно по телефону <a href={clinicPhone.href}>{clinicPhone.display}</a>.</p>}
           <form onSubmit={submit}>
             <fieldset disabled={status === 'sending'}>
               <label>Ваше имя<input name="name" autoComplete="name" maxLength={100} required /></label>
               <label>Телефон<input name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={28} required placeholder="+7 900 000-00-00" /></label>
               <label>Услуга
-                <select name="service" defaultValue={selection.service ?? 'Консультация'}>
+                <select name="service" value={serviceName} onChange={event => {
+                  setServiceName(event.target.value);
+                  setOptionName('');
+                }}>
                   {services.map(service => <option key={service.title}>{service.title}</option>)}
                 </select>
               </label>
+              {service?.options && (
+                <label>{service.optionLabel}
+                  <select name="option" value={optionName} onChange={event => setOptionName(event.target.value)}>
+                    <option value="">Подобрать на приёме</option>
+                    {service.options.map(option => <option key={option.title}>{option.title}</option>)}
+                  </select>
+                </label>
+              )}
               <label>Врач
                 <select name="doctor" defaultValue={selection.doctor ?? ''}>
                   <option value="">Любой специалист</option>

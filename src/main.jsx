@@ -5,18 +5,10 @@ import Plasma from './components/Plasma';
 import OptionWheel from './components/OptionWheel';
 import { About, doctors, Specialists } from './components/ClinicSections';
 import BookingForm from './components/BookingForm';
+import { clinicPhone, services } from './services';
 import './style.css';
 
-const services = [
-  { title: 'Консультация', description: 'На первом приёме стоматолог осмотрит зубы и дёсны, выслушает ваши вопросы и обсудит с вами план дальнейших действий.' },
-  { title: 'Диагностика', description: 'Врач осмотрит зубы и дёсны, обсудит ваши жалобы и при необходимости порекомендует снимок. После осмотра вы получите план лечения.', price: '1 500' },
-  { title: 'Профгигиена', heading: 'Профессиональная гигиена', description: 'Удалим зубной камень и налёт, отполируем эмаль и подберём средства для домашнего ухода.', price: '4 500' },
-  { title: 'Лечение зубов', description: 'Лечим кариес и восстанавливаем форму зуба пломбировочным материалом. Врач объяснит каждый этап и подберёт обезболивание.', price: '5 500' },
-  { title: 'Имплантация', description: 'Оценим состояние кости и подберём способ восстановления утраченного зуба. План и сроки обсудим после диагностики.', price: '35 000' },
-  { title: 'Ортодонтия', description: 'Проверим прикус и обсудим варианты коррекции, включая брекеты и элайнеры. Стоимость курса зависит от выбранного метода.', price: '2 500', priceLabel: 'Отдельная консультация ортодонта' },
-];
-
-const labels = services.map(service => service.title);
+const labels = services.map(service => service.label ?? service.title);
 const base = import.meta.env.BASE_URL;
 const destinations = [
   ['home', 'Главная'],
@@ -39,11 +31,14 @@ function App() {
   const lastTrigger = useRef(null);
   const serviceShell = useRef(null);
   const serviceCard = useRef(null);
-  const [selected, setSelected] = useState(2);
+  const [selected, setSelected] = useState(0);
+  const [optionName, setOptionName] = useState(null);
   const [booking, setBooking] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState('home');
   const service = services[selected];
+  const option = service.options?.find(item => item.title === optionName) ?? service.options?.[0];
+  const quote = option ?? service;
 
   useEffect(() => {
     let frame = 0;
@@ -137,7 +132,10 @@ function App() {
             </div>
             <div className="service-grid">
               <div className="wheel-panel">
-                <OptionWheel items={labels} defaultSelected={2} onChange={setSelected} ariaLabel="Стоматологические услуги"
+                <OptionWheel items={labels} defaultSelected={0} onChange={index => {
+                  setSelected(index);
+                  setOptionName(null);
+                }} ariaLabel="Стоматологические услуги"
                   fontSize={2.25} spacing={1.32} curve={0.55} tilt={4} blur={0.35} fade={0.18}
                   minOpacity={0.30} inset={32} smoothing={120} textColor="#53697c" activeColor="#142634" />
                 <p className="wheel-hint"><span aria-hidden="true">↕</span> Прокрутите или выберите услугу</p>
@@ -146,21 +144,28 @@ function App() {
               <div className="service-shell" ref={serviceShell}>
                 <article className="service-card" ref={serviceCard}>
                   <div className="service-copy" aria-live="polite">
-                    <h3>{service.heading ?? service.title}</h3>
+                    <h3>{service.title}</h3>
                     <p>{service.description}</p>
                     <p className="consultation-note">Консультация на первом приёме бесплатна.</p>
-                    {service.price && (
+                    {option && (
+                      <label className="service-option">
+                        {service.optionLabel}
+                        <select value={option.title} onChange={event => setOptionName(event.target.value)}>
+                          {service.options.map(item => <option key={item.title}>{item.title}</option>)}
+                        </select>
+                      </label>
+                    )}
+                    {quote.price && (
                       <div className="price">
-                        <span>{service.priceLabel ?? 'Ориентировочная стоимость'}</span>
-                        <strong>от {service.price} ₽</strong>
+                        <span>{quote.priceLabel ?? 'Стоимость'}</span>
+                        <strong>{quote.price}</strong>
                       </div>
                     )}
                   </div>
-                  <button className="secondary" type="button" onClick={event => openBooking(event, { service: service.title })}>Записаться <Arrow /></button>
+                  <button className="secondary" type="button" onClick={event => openBooking(event, { service: service.title, option: option?.title })}>Записаться <Arrow /></button>
                 </article>
               </div>
             </div>
-            <p className="service-note">Услуги и цены указаны для демонстрации сайта.</p>
           </div>
         </section>
         <About />
@@ -175,8 +180,11 @@ function App() {
             {destinations.slice(1).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
           </nav>
           <div className="footer-contacts">
-            <h2>Контакты и часы работы</h2>
-            <p>Адрес, телефон и расписание будут опубликованы после подтверждения.</p>
+            <h2>Контакты</h2>
+            <address>
+              <p>Воронеж, Московский проспект, 120</p>
+              <a href={clinicPhone.href}>{clinicPhone.display}</a>
+            </address>
           </div>
           <button type="button" className="primary" onClick={event => openBooking(event)}>Записаться на приём <Arrow /></button>
         </div>
