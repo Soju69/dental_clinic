@@ -48,7 +48,7 @@ const list = database.prepare('SELECT * FROM appointments WHERE id < ? ORDER BY 
 const passwordHash = createHash('sha256').update(adminPassword).digest();
 const contentTypes = new Map([
   ['.html', 'text/html; charset=utf-8'], ['.js', 'text/javascript; charset=utf-8'],
-  ['.css', 'text/css; charset=utf-8'], ['.png', 'image/png'], ['.webp', 'image/webp'],
+  ['.css', 'text/css; charset=utf-8'], ['.png', 'image/png'], ['.webp', 'image/webp'], ['.jpg', 'image/jpeg'],
   ['.woff2', 'font/woff2'],
 ]);
 
